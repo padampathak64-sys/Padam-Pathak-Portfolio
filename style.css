@@ -1,0 +1,3310 @@
+/* =========================================
+   PADAM PATHAK - PORTFOLIO
+   MAIN STYLESHEET
+========================================= */
+
+
+/* =========================================
+   1. VARIABLES
+========================================= */
+
+:root {
+    --primary-color: #2563eb;
+    --primary-dark: #1d4ed8;
+    --secondary-color: #60a5fa;
+
+    --background-color: #ffffff;
+    --section-background: #f8fafc;
+
+    --text-color: #1e293b;
+    --light-text: #64748b;
+
+    --white: #ffffff;
+    --border-color: #e2e8f0;
+
+    --shadow: 0 10px 30px rgba(37, 99, 235, 0.12);
+
+    --transition: all 0.3s ease;
+}
+
+
+/* =========================================
+   2. RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+
+    background: var(--background-color);
+
+    color: var(--text-color);
+
+    line-height: 1.6;
+
+    transition: var(--transition);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+
+/* =========================================
+   3. HEADER / NAVBAR
+========================================= */
+
+.header {
+    width: 100%;
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    z-index: 1000;
+
+    background: rgba(255, 255, 255, 0.94);
+
+    backdrop-filter: blur(12px);
+
+    border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+
+    transition: var(--transition);
+}
+
+
+/* =========================================
+   4. NAVBAR
+========================================= */
+
+.navbar {
+    max-width: 1200px;
+
+    height: 75px;
+
+    margin: auto;
+
+    padding: 0 25px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+}
+
+
+/* =========================================
+   5. LOGO
+========================================= */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.logo-box {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid #2563eb;
+    border-radius: 10px;
+
+    color: #2563eb;
+    font-size: 18px;
+    font-weight: 700;
+
+    transition: 0.3s ease;
+}
+
+.logo-name {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.logo:hover .logo-box {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.logo:hover .logo-name {
+    color: #2563eb;
+}
+
+/* =========================================
+   6. NAVIGATION LINKS
+========================================= */
+
+.nav-links {
+    display: flex;
+
+    align-items: center;
+
+    gap: 28px;
+}
+
+.nav-links a {
+    position: relative;
+
+    color: var(--text-color);
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    transition: var(--transition);
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+
+
+/* Active link */
+
+.nav-links a.active {
+    color: var(--primary-color);
+}
+
+
+/* Underline */
+
+.nav-links a::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    bottom: -7px;
+
+    width: 0;
+
+    height: 2px;
+
+    background: var(--primary-color);
+
+    transition: var(--transition);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+
+/* =========================================
+   7. NAVBAR BUTTONS
+========================================= */
+
+.nav-buttons {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+
+/* Theme button */
+
+.theme-btn {
+    width: 40px;
+    height: 40px;
+
+    border: 1px solid var(--border-color);
+
+    background: var(--white);
+
+    color: var(--primary-color);
+
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    font-size: 16px;
+
+    transition: var(--transition);
+}
+
+.theme-btn:hover {
+    background: var(--primary-color);
+
+    color: var(--white);
+
+    transform: rotate(20deg);
+}
+
+
+/* Resume button */
+
+.nav-resume {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 10px 18px;
+
+    background: var(--primary-color);
+
+    color: var(--white);
+
+    border-radius: 8px;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    transition: var(--transition);
+}
+
+.nav-resume:hover {
+    background: var(--primary-dark);
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 20px rgba(37, 99, 235, 0.25);
+}
+
+
+/* =========================================
+   8. MOBILE MENU BUTTON
+========================================= */
+
+.menu-btn {
+    display: none;
+
+    border: none;
+
+    background: transparent;
+
+    color: var(--text-color);
+
+    font-size: 24px;
+
+    cursor: pointer;
+}
+
+
+/* =========================================
+   9. HERO SECTION
+========================================= */
+
+.hero {
+    max-width: 1200px;
+
+    min-height: 100vh;
+
+    margin: auto;
+
+    padding: 130px 25px 70px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 70px;
+}
+
+
+/* =========================================
+   10. HERO CONTENT
+========================================= */
+
+.hero-content {
+    flex: 1;
+
+    max-width: 650px;
+}
+
+
+/* Hello text */
+
+.hello-text {
+    color: var(--primary-color);
+
+    font-size: 18px;
+
+    font-weight: 600;
+
+    margin-bottom: 10px;
+}
+
+
+/* =========================================
+   11. NAME
+========================================= */
+
+.hero-content h1 {
+    font-size: clamp(45px, 6vw, 72px);
+
+    line-height: 1.1;
+
+    font-weight: 800;
+
+    margin-bottom: 18px;
+}
+
+.hero-content h1 span {
+    color: var(--primary-color);
+}
+
+
+/* =========================================
+   12. PROFESSIONAL TITLE
+========================================= */
+
+.professional-title {
+    font-size: clamp(20px, 2.5vw, 29px);
+
+    line-height: 1.5;
+
+    font-weight: 600;
+
+    color: var(--text-color);
+
+    margin-bottom: 22px;
+}
+
+
+/* Separators */
+
+.professional-title span {
+    color: var(--primary-color);
+
+    margin: 0 5px;
+}
+
+
+/* =========================================
+   13. HERO DESCRIPTION
+========================================= */
+
+.hero-description {
+    max-width: 600px;
+
+    color: var(--light-text);
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    margin-bottom: 30px;
+}
+
+
+/* =========================================
+   14. HERO BUTTONS
+========================================= */
+
+.hero-buttons {
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 14px;
+}
+
+
+/* Common button */
+
+.primary-btn,
+.secondary-btn {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 9px;
+
+    padding: 12px 22px;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+
+/* Primary button */
+
+.primary-btn {
+    background: var(--primary-color);
+
+    color: var(--white);
+
+    box-shadow:
+        0 7px 20px rgba(37, 99, 235, 0.25);
+}
+
+.primary-btn:hover {
+    background: var(--primary-dark);
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 12px 25px rgba(37, 99, 235, 0.3);
+}
+
+
+/* Secondary button */
+
+.secondary-btn {
+    background: var(--white);
+
+    border: 1px solid var(--border-color);
+
+    color: var(--text-color);
+}
+
+.secondary-btn:hover {
+    color: var(--primary-color);
+
+    border-color: var(--primary-color);
+
+    transform: translateY(-3px);
+
+    box-shadow: var(--shadow);
+}
+
+
+/* =========================================
+   15. PROFILE IMAGE
+========================================= */
+
+.hero-image {
+    flex: 0 0 400px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+/* Outer blue border */
+
+.profile-border {
+    width: 330px;
+
+    height: 330px;
+
+    padding: 7px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        var(--primary-color),
+        var(--secondary-color),
+        #93c5fd,
+        var(--primary-color)
+    );
+
+    background-size: 300% 300%;
+
+    animation:
+        gradientMove 5s ease infinite,
+        floatImage 4s ease-in-out infinite;
+
+    box-shadow:
+        0 0 25px rgba(37, 99, 235, 0.35),
+        0 0 60px rgba(96, 165, 250, 0.2);
+}
+
+
+/* Moving gradient */
+
+@keyframes gradientMove {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+/* Floating image */
+
+@keyframes floatImage {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+
+/* Inner circle */
+
+.profile-circle {
+    width: 100%;
+    height: 100%;
+
+    border-radius: 50%;
+
+    overflow: hidden;
+
+    background: var(--white);
+
+    border: 6px solid var(--white);
+}
+
+
+/* Profile image */
+
+.profile-circle img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+}
+
+
+/* =========================================
+   16. SOCIAL SECTION
+========================================= */
+
+.social-section {
+    padding: 25px 25px 50px;
+
+    text-align: center;
+
+    background: var(--background-color);
+}
+
+.social-section p {
+    color: var(--light-text);
+
+    font-size: 14px;
+
+    margin-bottom: 15px;
+}
+
+
+/* Social icons */
+
+.social-links {
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 15px;
+}
+
+
+.social-links a {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--section-background);
+
+    border: 1px solid var(--border-color);
+
+    color: var(--text-color);
+
+    font-size: 20px;
+
+    transition: var(--transition);
+}
+
+
+.social-links a:hover {
+    background: var(--primary-color);
+
+    border-color: var(--primary-color);
+
+    color: var(--white);
+
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 8px 20px rgba(37, 99, 235, 0.25);
+}
+
+
+/* =========================================
+   17. FOOTER
+========================================= */
+
+.footer {
+    min-height: 80px;
+
+    padding: 25px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    border-top: 1px solid var(--border-color);
+
+    background: var(--section-background);
+}
+
+.footer p {
+    color: var(--light-text);
+
+    font-size: 13px;
+}
+
+.footer strong {
+    color: var(--text-color);
+}
+
+
+/* =========================================
+   18. TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .nav-links {
+        gap: 18px;
+    }
+
+    .hero {
+        gap: 40px;
+    }
+
+    .hero-image {
+        flex: 0 0 330px;
+    }
+
+    .profile-border {
+        width: 280px;
+
+        height: 280px;
+    }
+
+}
+
+
+/* =========================================
+   19. MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    /* Navbar */
+
+    .navbar {
+        height: 70px;
+
+        padding: 0 20px;
+    }
+
+
+    /* Mobile navigation */
+
+    .nav-links {
+        position: absolute;
+
+        top: 70px;
+
+        left: -100%;
+
+        width: 100%;
+
+        padding: 25px;
+
+        flex-direction: column;
+
+        align-items: center;
+
+        gap: 20px;
+
+        background: var(--white);
+
+        border-bottom: 1px solid var(--border-color);
+
+        box-shadow:
+            0 10px 20px rgba(0, 0, 0, 0.05);
+
+        transition: var(--transition);
+    }
+
+
+    /* Show mobile menu */
+
+    .nav-links.show {
+        left: 0;
+    }
+
+
+    /* Hide navbar resume */
+
+    .nav-resume {
+        display: none;
+    }
+
+
+    /* Show menu button */
+
+    .menu-btn {
+        display: block;
+    }
+
+
+    /* Hero */
+
+    .hero {
+        min-height: auto;
+
+        padding: 120px 20px 60px;
+
+        flex-direction: column-reverse;
+
+        text-align: center;
+
+        gap: 45px;
+    }
+
+
+    /* Content */
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+
+    /* Professional title */
+
+    .professional-title {
+        font-size: 21px;
+
+        line-height: 1.7;
+    }
+
+
+    /* Description */
+
+    .hero-description {
+        margin-left: auto;
+
+        margin-right: auto;
+    }
+
+
+    /* Buttons */
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+
+    /* Profile */
+
+    .hero-image {
+        flex: auto;
+    }
+
+
+    .profile-border {
+        width: 250px;
+
+        height: 250px;
+    }
+
+}
+
+
+/* =========================================
+   20. SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+    .navbar {
+        padding: 0 15px;
+    }
+
+
+    .hero {
+        padding-left: 18px;
+
+        padding-right: 18px;
+    }
+
+
+    .hero-content h1 {
+        font-size: 42px;
+    }
+
+
+    .professional-title {
+        font-size: 18px;
+
+        line-height: 1.8;
+    }
+
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+
+    .profile-border {
+        width: 220px;
+
+        height: 220px;
+    }
+
+
+    .hero-buttons {
+        flex-direction: column;
+
+        width: 100%;
+    }
+
+
+    .primary-btn,
+    .secondary-btn {
+        width: 100%;
+
+        max-width: 280px;
+    }
+
+}
+
+
+/* =========================================
+   21. DARK MODE
+========================================= */
+
+body.dark-mode {
+
+    --background-color: #0f172a;
+
+    --section-background: #111c32;
+
+    --text-color: #f1f5f9;
+
+    --light-text: #94a3b8;
+
+    --white: #172033;
+
+    --border-color: #26344d;
+
+    --primary-color: #60a5fa;
+
+    --primary-dark: #3b82f6;
+
+    --secondary-color: #93c5fd;
+}
+
+
+/* Dark navbar */
+
+body.dark-mode .header {
+    background: rgba(15, 23, 42, 0.94);
+
+    border-bottom-color: var(--border-color);
+}
+
+
+/* Dark mobile menu */
+
+body.dark-mode .nav-links {
+    background: var(--background-color);
+}
+
+
+/* Dark secondary button */
+
+body.dark-mode .secondary-btn {
+    background: var(--white);
+
+    color: var(--text-color);
+
+    border-color: var(--border-color);
+}
+
+
+/* Dark theme button */
+
+body.dark-mode .theme-btn {
+    background: var(--white);
+
+    color: var(--primary-color);
+
+    border-color: var(--border-color);
+}
+
+
+/* Dark profile inner border */
+
+body.dark-mode .profile-circle {
+    border-color: var(--background-color);
+}
+
+/* =========================================
+   ABOUT PAGE
+========================================= */
+
+.about-page {
+    max-width: 1000px;
+
+    min-height: 100vh;
+
+    margin: auto;
+
+    padding: 140px 25px 70px;
+}
+
+
+/* =========================================
+   ABOUT PAGE HEADING
+========================================= */
+
+.page-heading {
+    text-align: center;
+
+    margin-bottom: 55px;
+}
+
+.section-label {
+    color: var(--primary-color);
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    margin-bottom: 8px;
+
+    letter-spacing: 0.5px;
+}
+
+.page-heading h1 {
+    font-size: clamp(40px, 5vw, 55px);
+
+    font-weight: 800;
+
+    color: var(--text-color);
+
+    line-height: 1.2;
+}
+
+.page-heading h1 span {
+    color: var(--primary-color);
+}
+
+
+/* Blue line under heading */
+
+.heading-line {
+    width: 55px;
+
+    height: 4px;
+
+    margin: 15px auto 0;
+
+    border-radius: 10px;
+
+    background: var(--primary-color);
+}
+
+
+/* =========================================
+   ABOUT CONTENT
+========================================= */
+
+.about-content {
+    max-width: 850px;
+
+    margin: 0 auto 45px;
+
+    padding: 30px 35px;
+
+    border-left: 4px solid var(--primary-color);
+
+    background: var(--section-background);
+
+    border-radius: 0 12px 12px 0;
+
+    transition: var(--transition);
+}
+
+
+/* Hover effect */
+
+.about-content:hover {
+    transform: translateX(5px);
+
+    box-shadow: var(--shadow);
+}
+
+
+/* =========================================
+   ABOUT / GOAL HEADING
+========================================= */
+
+.about-content h2 {
+    margin-bottom: 18px;
+
+    font-size: 25px;
+
+    font-weight: 700;
+}
+
+
+/* Blue highlighted title */
+
+.blue-title {
+    color: var(--primary-color);
+
+    font-weight: 700;
+
+    position: relative;
+}
+
+
+/* Small blue underline */
+
+.blue-title::after {
+    content: "";
+
+    display: block;
+
+    width: 40px;
+
+    height: 3px;
+
+    margin-top: 6px;
+
+    border-radius: 5px;
+
+    background: var(--primary-color);
+}
+
+
+/* =========================================
+   ABOUT PARAGRAPHS
+========================================= */
+
+.about-content p {
+    color: var(--light-text);
+
+    font-size: 15px;
+
+    line-height: 1.9;
+
+    margin-bottom: 16px;
+}
+
+.about-content p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* Important text */
+
+.about-content strong {
+    color: var(--primary-color);
+
+    font-weight: 600;
+}
+
+
+/* =========================================
+   GOAL SECTION
+========================================= */
+
+.goal-content {
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+    .about-page {
+        padding: 120px 20px 60px;
+    }
+
+
+    .page-heading {
+        margin-bottom: 40px;
+    }
+
+
+    .page-heading h1 {
+        font-size: 42px;
+    }
+
+
+    .about-content {
+        padding: 25px 22px;
+
+        margin-bottom: 30px;
+    }
+
+
+    .about-content h2 {
+        font-size: 22px;
+    }
+
+
+    .about-content p {
+        font-size: 14px;
+
+        line-height: 1.8;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .about-page {
+        padding: 110px 16px 50px;
+    }
+
+
+    .page-heading h1 {
+        font-size: 36px;
+    }
+
+
+    .section-label {
+        font-size: 14px;
+    }
+
+
+    .about-content {
+        padding: 22px 18px;
+
+        border-left-width: 3px;
+    }
+
+
+    .about-content h2 {
+        font-size: 20px;
+    }
+
+
+    .about-content p {
+        font-size: 13px;
+
+        line-height: 1.75;
+    }
+
+}
+
+/* =========================================
+   SKILLS PAGE
+========================================= */
+
+.skills-page {
+    max-width: 1100px;
+    min-height: 100vh;
+    margin: auto;
+    padding: 140px 25px 70px;
+}
+
+
+/* =========================================
+   SKILLS GRID
+========================================= */
+
+.skills-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 25px;
+
+    margin-top: 20px;
+}
+
+
+/* =========================================
+   SKILL CARD
+========================================= */
+
+.skill-card {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 22px;
+
+    padding: 28px 25px;
+
+    border: 1px solid rgba(0, 123, 255, 0.35);
+
+    border-radius: 15px;
+
+    background: var(--section-background);
+
+    transition: var(--transition);
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+/* Blue glow line */
+
+.skill-card::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 3px;
+    height: 100%;
+
+    background: var(--primary-color);
+
+    transform: scaleY(0);
+
+    transform-origin: bottom;
+
+    transition: 0.3s ease;
+}
+
+
+/* Hover Effect */
+
+.skill-card:hover {
+    transform: translateY(-6px);
+
+    border-color: var(--primary-color);
+
+    box-shadow: 0 10px 30px rgba(0, 123, 255, 0.15);
+}
+
+
+.skill-card:hover::before {
+    transform: scaleY(1);
+}
+
+
+/* =========================================
+   SKILL ICON
+========================================= */
+
+.skill-icon {
+    min-width: 65px;
+
+    height: 65px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: rgba(0, 123, 255, 0.08);
+
+    border: 1px solid rgba(0, 123, 255, 0.35);
+
+    color: var(--primary-color);
+
+    font-size: 28px;
+
+    transition: var(--transition);
+}
+
+
+.skill-card:hover .skill-icon {
+    background: var(--primary-color);
+
+    color: white;
+
+    transform: scale(1.05);
+}
+
+
+/* =========================================
+   SKILL INFORMATION
+========================================= */
+
+.skill-info {
+    flex: 1;
+}
+
+
+.skill-info h2 {
+    font-size: 22px;
+
+    font-weight: 700;
+
+    color: var(--primary-color);
+
+    margin-bottom: 8px;
+}
+
+
+.skill-info p {
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    color: var(--light-text);
+
+    margin: 0;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+    .skills-page {
+        padding: 120px 20px 60px;
+    }
+
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+    }
+
+
+    .skill-card {
+        padding: 24px 20px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .skills-page {
+        padding: 110px 16px 50px;
+    }
+
+
+    .skill-card {
+        gap: 15px;
+
+        padding: 20px 17px;
+    }
+
+
+    .skill-icon {
+        min-width: 52px;
+
+        height: 52px;
+
+        font-size: 22px;
+    }
+
+
+    .skill-info h2 {
+        font-size: 19px;
+    }
+
+
+    .skill-info p {
+        font-size: 13px;
+
+        line-height: 1.65;
+    }
+
+}
+
+/* =========================================
+   PROJECTS PAGE
+========================================= */
+
+.projects-page {
+    max-width: 1100px;
+    min-height: 100vh;
+    margin: auto;
+    padding: 140px 25px 70px;
+}
+
+
+/* =========================================
+   PROJECTS GRID
+========================================= */
+
+.projects-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 25px;
+
+    margin-top: 20px;
+}
+
+
+/* =========================================
+   PROJECT CARD
+========================================= */
+
+.project-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 28px 25px;
+
+    background: var(--section-background);
+
+    border: 1px solid rgba(0, 123, 255, 0.35);
+
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    transition: var(--transition);
+}
+
+
+/* Blue side line */
+
+.project-card::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 3px;
+    height: 100%;
+
+    background: var(--primary-color);
+
+    transform: scaleY(0);
+
+    transform-origin: bottom;
+
+    transition: 0.3s ease;
+}
+
+
+/* Hover Effect */
+
+.project-card:hover {
+    transform: translateY(-7px);
+
+    border-color: var(--primary-color);
+
+    box-shadow: 0 10px 30px rgba(0, 123, 255, 0.15);
+}
+
+
+.project-card:hover::before {
+    transform: scaleY(1);
+}
+
+
+/* =========================================
+   PROJECT ICON
+========================================= */
+
+.project-icon {
+    width: 60px;
+    height: 60px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 20px;
+
+    border-radius: 12px;
+
+    background: rgba(0, 123, 255, 0.08);
+
+    border: 1px solid rgba(0, 123, 255, 0.35);
+
+    color: var(--primary-color);
+
+    font-size: 26px;
+
+    transition: var(--transition);
+}
+
+
+.project-card:hover .project-icon {
+    background: var(--primary-color);
+
+    color: white;
+
+    transform: scale(1.05);
+}
+
+
+/* =========================================
+   PROJECT CONTENT
+========================================= */
+
+.project-content {
+    flex: 1;
+}
+
+
+.project-content h2 {
+    color: var(--primary-color);
+
+    font-size: 22px;
+
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    margin-bottom: 15px;
+}
+
+
+.project-content p {
+    color: var(--light-text);
+
+    font-size: 14px;
+
+    line-height: 1.75;
+
+    margin-bottom: 12px;
+}
+
+
+/* =========================================
+   TECHNOLOGIES HEADING
+========================================= */
+
+.project-content h3 {
+    color: var(--text-color);
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    margin-top: 22px;
+
+    margin-bottom: 12px;
+}
+
+
+/* =========================================
+   TECHNOLOGY LIST
+========================================= */
+
+.technology-list {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-bottom: 22px;
+}
+
+
+/* Each technology gets its OWN box */
+
+.technology {
+    display: inline-block;
+
+    padding: 6px 12px;
+
+    border-radius: 7px;
+
+    border: 1px solid rgba(0, 123, 255, 0.4);
+
+    background: rgba(0, 123, 255, 0.07);
+
+    color: var(--primary-color);
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+    transition: 0.3s ease;
+}
+
+
+.technology:hover {
+    background: var(--primary-color);
+
+    color: white;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   PROJECT BUTTONS
+========================================= */
+
+.project-buttons {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: auto;
+}
+
+
+.project-btn {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 9px 17px;
+
+    border-radius: 7px;
+
+    border: 1px solid var(--primary-color);
+
+    background: var(--primary-color);
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    transition: var(--transition);
+}
+
+
+.project-btn:hover {
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.25);
+}
+
+
+/* Live Demo button */
+
+.live-btn {
+    background: transparent;
+
+    color: var(--primary-color);
+}
+
+
+.live-btn:hover {
+    background: var(--primary-color);
+
+    color: white;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+    .projects-page {
+        padding: 120px 20px 60px;
+    }
+
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+    }
+
+
+    .project-card {
+        padding: 24px 20px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .projects-page {
+        padding: 110px 16px 50px;
+    }
+
+
+    .project-card {
+        padding: 21px 18px;
+    }
+
+
+    .project-icon {
+        width: 52px;
+        height: 52px;
+
+        font-size: 22px;
+    }
+
+
+    .project-content h2 {
+        font-size: 19px;
+    }
+
+
+    .project-content p {
+        font-size: 13px;
+
+        line-height: 1.7;
+    }
+
+
+    .technology {
+        font-size: 11px;
+
+        padding: 5px 10px;
+    }
+
+
+    .project-btn {
+        font-size: 12px;
+
+        padding: 8px 14px;
+    }
+
+}
+
+/* =========================================
+   EDUCATION & EXPERIENCE PAGE
+========================================= */
+
+.education-page {
+    max-width: 900px;
+    min-height: 100vh;
+    margin: auto;
+    padding: 140px 25px 70px;
+}
+
+
+/* =========================================
+   JOURNEY SECTION
+========================================= */
+
+.journey-section {
+    margin-top: 55px;
+}
+
+
+/* Section Heading */
+
+.journey-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--primary-color);
+
+    font-size: 25px;
+    font-weight: 700;
+
+    margin-bottom: 25px;
+
+    padding-bottom: 10px;
+
+    border-bottom: 1px solid rgba(0, 123, 255, 0.25);
+}
+
+
+.journey-title i {
+    font-size: 22px;
+}
+
+
+/* =========================================
+   JOURNEY CARD
+========================================= */
+
+.journey-card {
+    position: relative;
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 20px;
+
+    width: 100%;
+
+    margin-bottom: 20px;
+
+    padding: 25px;
+
+    background: var(--section-background);
+
+    border: 1px solid rgba(0, 123, 255, 0.30);
+
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    transition: var(--transition);
+}
+
+
+/* Blue side highlight */
+
+.journey-card::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 3px;
+    height: 100%;
+
+    background: var(--primary-color);
+
+    transform: scaleY(0);
+
+    transform-origin: bottom;
+
+    transition: 0.3s ease;
+}
+
+
+/* Hover */
+
+.journey-card:hover {
+    transform: translateY(-5px);
+
+    border-color: var(--primary-color);
+
+    box-shadow: 0 10px 30px rgba(0, 123, 255, 0.15);
+}
+
+
+.journey-card:hover::before {
+    transform: scaleY(1);
+}
+
+
+/* =========================================
+   JOURNEY ICON
+========================================= */
+
+.journey-icon {
+    min-width: 58px;
+
+    height: 58px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: rgba(0, 123, 255, 0.08);
+
+    border: 1px solid rgba(0, 123, 255, 0.35);
+
+    color: var(--primary-color);
+
+    font-size: 24px;
+
+    transition: var(--transition);
+}
+
+
+.journey-card:hover .journey-icon {
+    background: var(--primary-color);
+
+    color: white;
+
+    transform: scale(1.05);
+}
+
+
+/* =========================================
+   JOURNEY CONTENT
+========================================= */
+
+.journey-content {
+    flex: 1;
+}
+
+
+.journey-content h3 {
+    color: var(--primary-color);
+
+    font-size: 20px;
+
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    margin-bottom: 7px;
+}
+
+
+.journey-content h4 {
+    color: var(--text-color);
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    margin-bottom: 7px;
+}
+
+
+.journey-content h5 {
+    color: var(--text-color);
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    margin-top: 18px;
+
+    margin-bottom: 10px;
+}
+
+
+.journey-content p {
+    color: var(--light-text);
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    margin-bottom: 10px;
+}
+
+
+/* =========================================
+   DATE
+========================================= */
+
+.journey-date {
+    color: var(--primary-color) !important;
+
+    font-size: 13px !important;
+
+    font-weight: 500;
+
+    margin-bottom: 12px !important;
+}
+
+
+/* =========================================
+   EDUCATION DETAILS
+========================================= */
+
+.journey-details {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 12px;
+}
+
+
+.journey-details span {
+    padding: 6px 12px;
+
+    border-radius: 7px;
+
+    border: 1px solid rgba(0, 123, 255, 0.35);
+
+    background: rgba(0, 123, 255, 0.07);
+
+    color: var(--light-text);
+
+    font-size: 12px;
+}
+
+
+.journey-details strong {
+    color: var(--primary-color);
+}
+
+
+/* =========================================
+   INTERNSHIP WORK LIST
+========================================= */
+
+.work-list {
+    margin: 10px 0 18px;
+
+    padding-left: 20px;
+}
+
+
+.work-list li {
+    color: var(--light-text);
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    margin-bottom: 4px;
+}
+
+
+.work-list li::marker {
+    color: var(--primary-color);
+}
+
+
+/* =========================================
+   TECHNOLOGY BOX
+========================================= */
+
+.technology-list {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 12px;
+}
+
+
+.technology {
+    display: inline-block;
+
+    padding: 6px 12px;
+
+    border-radius: 7px;
+
+    border: 1px solid rgba(0, 123, 255, 0.4);
+
+    background: rgba(0, 123, 255, 0.07);
+
+    color: var(--primary-color);
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+    transition: 0.3s ease;
+}
+
+
+.technology:hover {
+    background: var(--primary-color);
+
+    color: white;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   CERTIFICATE CARDS
+========================================= */
+
+.certificate-card {
+    margin-bottom: 18px;
+}
+
+
+.certificate-card .journey-content h3 {
+    margin-bottom: 4px;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+    .education-page {
+        padding: 120px 20px 60px;
+    }
+
+
+    .journey-section {
+        margin-top: 45px;
+    }
+
+
+    .journey-title {
+        font-size: 22px;
+    }
+
+
+    .journey-card {
+        padding: 22px 20px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .education-page {
+        padding: 110px 16px 50px;
+    }
+
+
+    .journey-title {
+        font-size: 20px;
+
+        gap: 9px;
+    }
+
+
+    .journey-title i {
+        font-size: 18px;
+    }
+
+
+    .journey-card {
+        gap: 14px;
+
+        padding: 20px 17px;
+    }
+
+
+    .journey-icon {
+        min-width: 50px;
+
+        height: 50px;
+
+        font-size: 21px;
+    }
+
+
+    .journey-content h3 {
+        font-size: 18px;
+    }
+
+
+    .journey-content h4 {
+        font-size: 14px;
+    }
+
+
+    .journey-content p {
+        font-size: 13px;
+
+        line-height: 1.7;
+    }
+
+
+    .journey-details {
+        flex-direction: column;
+
+        gap: 7px;
+    }
+
+
+    .work-list li {
+        font-size: 13px;
+    }
+
+
+    .technology {
+        font-size: 11px;
+
+        padding: 5px 10px;
+    }
+
+}
+
+/* =========================================
+   CERTIFICATE GRID
+========================================= */
+
+.certificate-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 20px;
+}
+
+
+.certificate-grid .certificate-card {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .certificate-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* =========================================
+   CONTACT PAGE
+========================================= */
+
+.contact-page {
+    max-width: 1100px;
+    min-height: 100vh;
+
+    margin: auto;
+
+    padding: 140px 25px 70px;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 50px;
+
+    align-items: start;
+}
+
+
+/* =========================================
+   LEFT SIDE
+========================================= */
+
+.contact-info {
+    padding: 20px 10px;
+}
+
+
+.contact-info h1 {
+    font-size: 48px;
+
+    font-weight: 700;
+
+    margin: 10px 0 20px;
+
+    color: var(--text-color);
+}
+
+
+.contact-info h1 span {
+    color: var(--primary-color);
+}
+
+
+.contact-intro {
+    max-width: 470px;
+
+    color: var(--light-text);
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    margin-bottom: 35px;
+}
+
+
+/* =========================================
+   CONTACT INFORMATION
+========================================= */
+
+.contact-item {
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 17px 20px;
+
+    margin-bottom: 15px;
+
+    border: 1px solid rgba(0, 123, 255, 0.25);
+
+    border-radius: 12px;
+
+    background: var(--section-background);
+
+    transition: var(--transition);
+}
+
+
+.contact-item:hover {
+    transform: translateX(5px);
+
+    border-color: var(--primary-color);
+
+    box-shadow: 0 8px 25px rgba(0, 123, 255, 0.12);
+}
+
+
+/* Contact Icon */
+
+.contact-icon {
+    min-width: 45px;
+
+    height: 45px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: rgba(0, 123, 255, 0.08);
+
+    border: 1px solid rgba(0, 123, 255, 0.3);
+
+    color: var(--primary-color);
+
+    font-size: 18px;
+}
+
+
+.contact-item h3 {
+    color: var(--text-color);
+
+    font-size: 14px;
+
+    margin-bottom: 3px;
+}
+
+
+.contact-item p {
+    color: var(--light-text);
+
+    font-size: 13px;
+
+    margin: 0;
+
+    word-break: break-word;
+}
+
+
+/* =========================================
+   SOCIAL SECTION
+========================================= */
+
+.social-section {
+    margin-top: 35px;
+}
+
+
+.social-section h3 {
+    color: var(--text-color);
+
+    font-size: 20px;
+
+    margin-bottom: 5px;
+}
+
+
+.social-section > p {
+    color: var(--light-text);
+
+    font-size: 13px;
+
+    margin-bottom: 15px;
+}
+
+
+/* Social Icons */
+
+.social-links {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+}
+
+
+.social-icon {
+    width: 48px;
+
+    height: 48px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 10px;
+
+    border: 1px solid rgba(0, 123, 255, 0.35);
+
+    background: rgba(0, 123, 255, 0.07);
+
+    color: var(--primary-color);
+
+    font-size: 21px;
+
+    text-decoration: none;
+
+    transition: var(--transition);
+}
+
+
+.social-icon:hover {
+    background: var(--primary-color);
+
+    color: white;
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 8px 20px rgba(0, 123, 255, 0.2);
+}
+
+
+/* =========================================
+   CONTACT FORM
+========================================= */
+
+.contact-form-container {
+    padding: 30px;
+
+    border: 1px solid rgba(0, 123, 255, 0.25);
+
+    border-radius: 16px;
+
+    background: var(--section-background);
+
+    box-shadow: 0 10px 35px rgba(0, 123, 255, 0.08);
+}
+
+
+.contact-form-container h2 {
+    color: var(--text-color);
+
+    font-size: 27px;
+
+    font-weight: 700;
+
+    margin-bottom: 28px;
+}
+
+
+/* =========================================
+   FORM GROUP
+========================================= */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+
+.form-group label {
+    display: block;
+
+    color: var(--text-color);
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    margin-bottom: 8px;
+}
+
+
+/* =========================================
+   INPUT BOX
+========================================= */
+
+.input-box {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+}
+
+
+.input-box > i {
+    position: absolute;
+
+    left: 15px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: var(--primary-color);
+
+    font-size: 14px;
+
+    z-index: 1;
+}
+
+
+.input-box input,
+.input-box textarea {
+    width: 100%;
+
+    padding: 13px 15px 13px 43px;
+
+    border: 1px solid rgba(0, 123, 255, 0.25);
+
+    border-radius: 9px;
+
+    outline: none;
+
+    background: transparent;
+
+    color: var(--text-color);
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 13px;
+
+    transition: 0.3s ease;
+}
+
+
+.input-box input::placeholder,
+.input-box textarea::placeholder {
+    color: var(--light-text);
+
+    opacity: 0.7;
+}
+
+
+.input-box input:focus,
+.input-box textarea:focus {
+    border-color: var(--primary-color);
+
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.08);
+}
+
+
+/* =========================================
+   TEXTAREA
+========================================= */
+
+.textarea-box {
+    align-items: flex-start;
+}
+
+
+.textarea-box > i {
+    top: 18px;
+
+    transform: none;
+}
+
+
+.input-box textarea {
+    min-height: 130px;
+
+    resize: vertical;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   SEND MESSAGE BUTTON
+========================================= */
+
+.send-message-btn {
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    padding: 14px 20px;
+
+    margin-top: 8px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    background: var(--primary-color);
+
+    color: white;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+
+.send-message-btn:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 25px rgba(0, 123, 255, 0.25);
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+
+    .contact-page {
+        grid-template-columns: 1fr;
+
+        gap: 35px;
+
+        max-width: 750px;
+    }
+
+
+    .contact-info {
+        padding: 10px 0;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .contact-page {
+        padding: 115px 18px 50px;
+
+        gap: 25px;
+    }
+
+
+    .contact-info h1 {
+        font-size: 38px;
+    }
+
+
+    .contact-intro {
+        font-size: 13px;
+    }
+
+
+    .contact-item {
+        padding: 15px;
+    }
+
+
+    .contact-form-container {
+        padding: 22px 18px;
+    }
+
+
+    .contact-form-container h2 {
+        font-size: 22px;
+
+        line-height: 1.4;
+    }
+
+
+    .social-section h3 {
+        font-size: 18px;
+    }
+
+}
+
+/* =========================================
+   CONTACT PAGE
+========================================= */
+
+.contact-page {
+    max-width: 1100px;
+    min-height: 100vh;
+
+    margin: auto;
+
+    padding: 230px 25px 70px;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 50px;
+
+    align-items: start;
+
+    position: relative;
+}
+
+
+/* =========================================
+   TOP HEADING
+========================================= */
+
+.contact-heading {
+    position: absolute;
+
+    top: 90px;
+    left: 25px;
+
+    width: calc(100% - 50px);
+
+    text-align: center;
+}
+
+
+.contact-subtitle {
+    color: var(--primary-color);
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    margin-bottom: 6px;
+}
+
+
+.contact-heading h1 {
+    color: var(--text-color);
+
+    font-size: 42px;
+
+    font-weight: 700;
+
+    margin: 0;
+}
+
+
+.contact-heading h1 span {
+    color: var(--primary-color);
+}
+
+
+/* =========================================
+   LEFT SIDE
+========================================= */
+
+.contact-info {
+    padding: 10px 5px;
+}
+
+
+.contact-info h2 {
+    color: var(--text-color);
+
+    font-size: 27px;
+
+    font-weight: 700;
+
+    margin-bottom: 18px;
+}
+
+
+.contact-intro {
+    max-width: 470px;
+
+    color: var(--light-text);
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    margin-bottom: 30px;
+}
+
+
+/* =========================================
+   CONTACT DETAILS
+========================================= */
+
+.contact-item {
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 16px 18px;
+
+    margin-bottom: 14px;
+
+    border: 1px solid rgba(0, 123, 255, 0.25);
+
+    border-radius: 12px;
+
+    background: var(--section-background);
+
+    transition: var(--transition);
+}
+
+
+.contact-item:hover {
+    transform: translateX(5px);
+
+    border-color: var(--primary-color);
+
+    box-shadow: 0 8px 25px rgba(0, 123, 255, 0.12);
+}
+
+
+/* Contact Icons */
+
+.contact-icon {
+    min-width: 45px;
+
+    height: 45px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: rgba(0, 123, 255, 0.08);
+
+    border: 1px solid rgba(0, 123, 255, 0.30);
+
+    color: var(--primary-color);
+
+    font-size: 18px;
+}
+
+
+.contact-item h3 {
+    color: var(--text-color);
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    margin-bottom: 3px;
+}
+
+
+.contact-item p {
+    color: var(--light-text);
+
+    font-size: 13px;
+
+    margin: 0;
+
+    word-break: break-word;
+}
+
+
+/* =========================================
+   SOCIAL SECTION
+========================================= */
+
+.social-section {
+    margin-top: 30px;
+}
+
+
+.social-section h3 {
+    color: var(--text-color);
+
+    font-size: 18px;
+
+    font-weight: 600;
+
+    margin-bottom: 14px;
+}
+
+
+.social-links {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+}
+
+
+.social-icon {
+    width: 48px;
+
+    height: 48px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 10px;
+
+    border: 1px solid rgba(0, 123, 255, 0.35);
+
+    background: rgba(0, 123, 255, 0.07);
+
+    color: var(--primary-color);
+
+    font-size: 21px;
+
+    text-decoration: none;
+
+    transition: var(--transition);
+}
+
+
+.social-icon:hover {
+    background: var(--primary-color);
+
+    color: white;
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 8px 20px rgba(0, 123, 255, 0.20);
+}
+
+
+/* =========================================
+   RIGHT SIDE - FORM
+========================================= */
+
+.contact-form-container {
+    padding: 30px;
+
+    border: 1px solid rgba(0, 123, 255, 0.25);
+
+    border-radius: 16px;
+
+    background: var(--section-background);
+
+    box-shadow: 0 10px 35px rgba(0, 123, 255, 0.08);
+}
+
+
+.contact-form-container h2 {
+    color: var(--text-color);
+
+    font-size: 27px;
+
+    font-weight: 700;
+
+    margin-bottom: 25px;
+}
+
+
+/* =========================================
+   FORM
+========================================= */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+
+.form-group label {
+    display: block;
+
+    color: var(--text-color);
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    margin-bottom: 7px;
+}
+
+
+.input-box {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+}
+
+
+.input-box > i {
+    position: absolute;
+
+    left: 15px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: var(--primary-color);
+
+    font-size: 14px;
+
+    z-index: 1;
+}
+
+
+.input-box input,
+.input-box textarea {
+    width: 100%;
+
+    padding: 13px 15px 13px 43px;
+
+    border: 1px solid rgba(0, 123, 255, 0.25);
+
+    border-radius: 9px;
+
+    outline: none;
+
+    background: transparent;
+
+    color: var(--text-color);
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 13px;
+
+    transition: 0.3s ease;
+}
+
+
+.input-box input::placeholder,
+.input-box textarea::placeholder {
+    color: var(--light-text);
+
+    opacity: 0.7;
+}
+
+
+.input-box input:focus,
+.input-box textarea:focus {
+    border-color: var(--primary-color);
+
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.08);
+}
+
+
+/* =========================================
+   TEXTAREA
+========================================= */
+
+.textarea-box {
+    align-items: flex-start;
+}
+
+
+.textarea-box > i {
+    top: 18px;
+
+    transform: none;
+}
+
+
+.input-box textarea {
+    min-height: 125px;
+
+    resize: vertical;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   SEND BUTTON
+========================================= */
+
+.send-message-btn {
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    padding: 14px 20px;
+
+    margin-top: 7px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    background: var(--primary-color);
+
+    color: white;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+
+.send-message-btn:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 25px rgba(0, 123, 255, 0.25);
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .contact-page {
+        grid-template-columns: 1fr;
+
+        max-width: 750px;
+
+        padding: 140px 25px 60px;
+
+        gap: 35px;
+    }
+
+
+    .contact-heading {
+        position: relative;
+
+        top: auto;
+
+        left: auto;
+
+        width: 100%;
+
+        margin-bottom: 10px;
+    }
+
+
+    .contact-info {
+        padding: 0;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .contact-page {
+        padding: 120px 18px 50px;
+
+        gap: 25px;
+    }
+
+
+    .contact-heading h1 {
+        font-size: 34px;
+    }
+
+
+    .contact-subtitle {
+        font-size: 13px;
+    }
+
+
+    .contact-info h2 {
+        font-size: 23px;
+    }
+
+
+    .contact-form-container {
+        padding: 22px 18px;
+    }
+
+
+    .contact-form-container h2 {
+        font-size: 22px;
+
+        line-height: 1.4;
+    }
+
+}
